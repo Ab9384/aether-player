@@ -1,0 +1,21 @@
+[package]
+name = "aether-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["mpv"]
+mpv = ["dep:libmpv2", "dep:libmpv2-sys"]
+
+[dependencies]
+aether-core.workspace = true
+libmpv2 = { workspace = true, optional = true }
+libmpv2-sys = { workspace = true, optional = true }
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

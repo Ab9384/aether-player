@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aether-core",
+    "crates/aether-engine",
+    "crates/aether-ui",
+    "crates/aether-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+
+[workspace.dependencies]
+# Internal crates
+aether-core = { path = "crates/aether-core" }
+aether-engine = { path = "crates/aether-engine" }
+aether-ui = { path = "crates/aether-ui" }
+
+# Async runtime & concurrency
+tokio = { version = "1.41", features = ["full"] }
+
+# GUI & GPU rendering
+iced = { version = "0.13", features = ["wgpu", "tokio", "image", "advanced", "svg"] }
+bytemuck = { version = "1.18", features = ["derive"] }
+
+# Media engine
+libmpv2 = { version = "4.1", features = ["render"] }
+libmpv2-sys = "4.0"
+
+# Serialization, config & persistence
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+rusqlite = { version = "0.32", features = ["bundled"] }
+directories = "5.0"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+
+# CLI, logging & errors
+clap = { version = "4.5", features = ["derive"] }
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rfd = "0.15"
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = 3
